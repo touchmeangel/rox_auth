@@ -22,13 +22,12 @@ type RedisTokenStore struct {
 	client *redis.Client
 }
 
-func NewRedisTokenStore(addr, password string) *RedisTokenStore {
-	return &RedisTokenStore{
-		client: redis.NewClient(&redis.Options{
-			Addr:     addr,
-			Password: password,
-		}),
+func NewRedisTokenStore(redisURL string) (*RedisTokenStore, error) {
+	opts, err := redis.ParseURL(redisURL)
+	if err != nil {
+		return nil, fmt.Errorf("parse redis url: %w", err)
 	}
+	return &RedisTokenStore{client: redis.NewClient(opts)}, nil
 }
 
 var _ Store = (*RedisTokenStore)(nil)

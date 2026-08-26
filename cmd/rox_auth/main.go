@@ -82,11 +82,15 @@ func main() {
 		),
 	)
 
-	redis := token.NewRedisTokenStore(cfg.RedisAddr, cfg.RedisPassword)
+	redisStore, err := token.NewRedisTokenStore(cfg.RedisURL)
+	if err != nil {
+		logger.Error("failed to create redis store", "error", err)
+		return
+	}
 
 	srv := rpc.NewServer(
 		user.NewUserStore(pool),
-		redis,
+		redisStore,
 		cfg.AccessTokenTTL,
 		cfg.RefreshTokenTTL,
 		cfg.JwtIssuer,
