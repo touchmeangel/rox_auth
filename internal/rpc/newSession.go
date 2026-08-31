@@ -6,6 +6,7 @@ import (
 	authpb "github.com/touchmeangel/rox_proto/rox/auth/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 func (s *Server) NewSession(ctx context.Context, req *authpb.NewSessionRequest) (*authpb.NewSessionResponse, error) {
@@ -34,6 +35,7 @@ func (s *Server) NewSession(ctx context.Context, req *authpb.NewSessionRequest) 
 		TokenPair: &authpb.TokenPair{
 			AccessToken:  tokenPair.AccessToken,
 			RefreshToken: tokenPair.RefreshToken,
+			ExpiresAt:    timestamppb.New(tokenPair.ExpiresAt),
 		},
 	}, nil
 }
