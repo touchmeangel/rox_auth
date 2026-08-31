@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/touchmeangel/rox_auth/internal/token"
-	"github.com/touchmeangel/rox_models_go/user"
+	"github.com/touchmeangel/rox_models/user"
 	authpb "github.com/touchmeangel/rox_proto/rox/auth/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
