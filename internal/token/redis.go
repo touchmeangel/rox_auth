@@ -154,38 +154,38 @@ func (s *RedisTokenStore) RevokeSession(ctx context.Context, sessionID string) e
 }
 
 // KEYS[1] = user_sessions set key, ARGV[1] = session key prefix,
-// ARGV[2] = cutoff (unix millis)
+// ARGV[2] = cutoff (unix millis), ARGV[3] = session ID to keep (empty string = keep none)
 var revokeAllUserSessionsScript = redis.NewScript(`
 local ids = redis.call('SMEMBERS', KEYS[1])
+local keepID = ARGV[3]
 local revoked = {}
+local stale = {}
 for _, id in ipairs(ids) do
-	local key = ARGV[1] .. id
-	if redis.call('EXISTS', key) == 1 then
-		redis.call('HSET', key, 'revoked', '1')
-		local current = redis.call('HGET', key, 'valid_after')
-		if current == false or tonumber(ARGV[2]) > tonumber(current) then
-			redis.call('HSET', key, 'valid_after', ARGV[2])
+	if keepID ~= '' and id == keepID then
+		-- leave the kept session untouched: not revoked, not stale
+	else
+		local key = ARGV[1] .. id
+		if redis.call('EXISTS', key) == 1 then
+			redis.call('HSET', key, 'revoked', '1')
+			local current = redis.call('HGET', key, 'valid_after')
+			if current == false or tonumber(ARGV[2]) > tonumber(current) then
+				redis.call('HSET', key, 'valid_after', ARGV[2])
+			end
+			table.insert(revoked, id)
+		else
+			table.insert(stale, id)
 		end
-		table.insert(revoked, id)
 	end
 end
-if #revoked < #ids then
-	local isRevoked = {}
-	for _, id in ipairs(revoked) do isRevoked[id] = true end
-	local stale = {}
-	for _, id in ipairs(ids) do
-		if not isRevoked[id] then table.insert(stale, id) end
-	end
-	if #stale > 0 then
-		redis.call('SREM', KEYS[1], unpack(stale))
-	end
+if #stale > 0 then
+	redis.call('SREM', KEYS[1], unpack(stale))
 end
 return #revoked
 `)
 
-func (s *RedisTokenStore) RevokeAllUserSessions(ctx context.Context, userID string) error {
+func (s *RedisTokenStore) RevokeAllUserSessions(ctx context.Context, userID, keepSessionID string) error {
 	if _, err := revokeAllUserSessionsScript.Run(ctx, s.client,
-		[]string{userSessionsKey(userID)}, sessionKeyPrefix, time.Now().UnixMilli(),
+		[]string{userSessionsKey(userID)}, sessionKeyPrefix, time.Now().UnixMilli(), keepSessionID,
 	).Result(); err != nil {
 		return fmt.Errorf("revoke all user sessions: %w", err)
 	}

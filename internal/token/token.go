@@ -302,7 +302,7 @@ func (m *Manager) Refresh(ctx context.Context, claims *Claims, refreshTokenStrin
 	)
 	if err != nil {
 		if errors.Is(err, ErrTokenReused) {
-			_ = m.RevokeAllUserSessions(ctx, claims.UserID)
+			_ = m.RevokeAllUserSessions(ctx, claims.UserID, "")
 		}
 		return nil, err
 	}
@@ -323,8 +323,8 @@ func (m *Manager) RevokeSession(ctx context.Context, sessionID string) error {
 	return m.TokenStore.RevokeSession(ctx, sessionID)
 }
 
-func (m *Manager) RevokeAllUserSessions(ctx context.Context, userID string) error {
-	return m.TokenStore.RevokeAllUserSessions(ctx, userID)
+func (m *Manager) RevokeAllUserSessions(ctx context.Context, userID, keepSessionID string) error {
+	return m.TokenStore.RevokeAllUserSessions(ctx, userID, keepSessionID)
 }
 
 func (m *Manager) ListUserSessions(ctx context.Context, userID string) ([]*SessionData, error) {

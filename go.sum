@@ -65,6 +65,8 @@ github.com/touchmeangel/rox_models v0.2.28 h1:fTaOB/xuAY4gf5+kj4ZvUfzuHvrX57KVTo
 github.com/touchmeangel/rox_models v0.2.28/go.mod h1:PoY5Yk4mhOsbQPmp3g8gtNQmB2eg9BRybuAq0f3UgQs=
 github.com/touchmeangel/rox_proto v0.2.3 h1:5oPaM9RVLJBmLUrVswGgso9vgpYikMKXsojntYhms50=
 github.com/touchmeangel/rox_proto v0.2.3/go.mod h1:bXAggi/BSa+8BahPjpyHu88y7K0AmJ+vyvMSGZdqf/Q=
+github.com/touchmeangel/rox_proto v0.2.10 h1:ZqwIwlpqXWJSUJQRkwQbsdaX4m6xDs2+uYUX1VoBXQ4=
+github.com/touchmeangel/rox_proto v0.2.10/go.mod h1:bXAggi/BSa+8BahPjpyHu88y7K0AmJ+vyvMSGZdqf/Q=
 github.com/zeebo/xxh3 v1.1.0 h1:s7DLGDK45Dyfg7++yxI0khrfwq9661w9EN78eP/UZVs=
 github.com/zeebo/xxh3 v1.1.0/go.mod h1:IisAie1LELR4xhVinxWS5+zf1lA4p0MW4T+w+W07F5s=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
