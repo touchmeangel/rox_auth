@@ -19,7 +19,7 @@ type Store interface {
 	CreateSession(ctx context.Context, sessionID, userID, deviceName, ipAddress, tokenHash string, expiresAt time.Time) error
 	ConsumeRefreshToken(ctx context.Context, sessionID, presentedHash, newHash, deviceName, ipAddress string, newExpiresAt time.Time) (userID string, err error)
 	RevokeSession(ctx context.Context, sessionID string) error
-	RevokeAllUserSessions(ctx context.Context, userID string) error
+	RevokeAllUserSessions(ctx context.Context, userID, keepSessionID string) error
 	ListUserSessions(ctx context.Context, userID string) ([]*SessionData, error)
 	GetSessionTokensValidAfter(ctx context.Context, sessionID string) (time.Time, error)
 }

@@ -10,12 +10,13 @@ import (
 
 func (s *Server) RevokeAllUserSessions(ctx context.Context, req *authpb.RevokeAllUserSessionsRequest) (*authpb.RevokeAllUserSessionsResponse, error) {
 	userID := req.GetUserId()
+	keepSessionID := req.GetKeepSessionId()
 
-	if userID == "" {
-		return nil, status.Error(codes.InvalidArgument, "user_id is required")
+	if userID == "" || keepSessionID == "" {
+		return nil, status.Error(codes.InvalidArgument, "user_id and keepSessionID is required")
 	}
 
-	err := s.tokenManager.RevokeAllUserSessions(ctx, userID)
+	err := s.tokenManager.RevokeAllUserSessions(ctx, userID, keepSessionID)
 	if err != nil {
 		return nil, toStatus(err)
 	}
