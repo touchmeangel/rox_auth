@@ -7,7 +7,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.10.0
 	github.com/redis/go-redis/v9 v9.22.0
-	github.com/touchmeangel/rox_models v0.2.25
+	github.com/touchmeangel/rox_models v0.2.28
 	github.com/touchmeangel/rox_proto v0.2.3
 	google.golang.org/grpc v1.83.0
 	google.golang.org/protobuf v1.36.11
